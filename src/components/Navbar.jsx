@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { FaBars, FaTimes } from "react-icons/fa";
 
 const navLinks = [
@@ -6,6 +7,7 @@ const navLinks = [
   { name: "About", link: "#about" },
   { name: "Learning", link: "#services" },
   { name: "Experience", link: "#experience" },
+  { name: "Open Source", link: "#open-source" },
   { name: "Projects", link: "#projects" },
   { name: "Academics", link: "#education" },
   { name: "Achievements", link: "#certificates" },
@@ -98,11 +100,14 @@ function Navbar() {
                 {item.name}
               </a>
 
-              <span
-                aria-hidden="true"
-                className={`absolute left-0 -bottom-1 h-[2px] bg-yellow-400 transition-all duration-300
-                ${active === item.link ? "w-full" : "w-0"}`}
-              />
+              {active === item.link && (
+                <Motion.span
+                  layoutId="navActiveUnderline"
+                  aria-hidden="true"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute -bottom-1 left-0 right-0 h-[2px] rounded-full bg-yellow-400 shadow-[0_0_8px_rgba(250,204,21,0.7)]"
+                />
+              )}
             </li>
           ))}
         </ul>
@@ -119,31 +124,43 @@ function Navbar() {
         </button>
       </div>
 
-      {menuOpen && (
-        <div
-          id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#1f232a]/98 px-4 shadow-2xl backdrop-blur-lg lg:hidden"
-        >
-          <ul className="flex flex-col items-center gap-1 py-3">
-            {navLinks.map((item, i) => (
-              <li key={i} className="w-full">
-                <a
-                  href={item.link}
-                  onClick={() => setMenuOpen(false)}
-                  aria-current={active === item.link ? "page" : undefined}
-                  className={`block min-h-11 w-full rounded-md py-2.5 text-center text-base transition hover:bg-white/5 ${
-                    active === item.link
-                      ? "text-yellow-400"
-                      : "text-gray-300"
-                  }`}
+      <AnimatePresence>
+        {menuOpen && (
+          <Motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#1f232a]/98 px-4 shadow-2xl backdrop-blur-lg lg:hidden"
+          >
+            <ul className="flex flex-col items-center gap-1 py-3">
+              {navLinks.map((item, i) => (
+                <Motion.li
+                  key={item.link}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.22, delay: i * 0.03 }}
+                  className="w-full"
                 >
-                  {item.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+                  <a
+                    href={item.link}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={active === item.link ? "page" : undefined}
+                    className={`block min-h-11 w-full rounded-md py-2.5 text-center text-base transition hover:bg-white/5 ${
+                      active === item.link
+                        ? "text-yellow-400"
+                        : "text-gray-300"
+                    }`}
+                  >
+                    {item.name}
+                  </a>
+                </Motion.li>
+              ))}
+            </ul>
+          </Motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

@@ -1,4 +1,3 @@
-import { motion as Motion } from "framer-motion";
 import {
   FaCode,
   FaProjectDiagram,
@@ -10,6 +9,7 @@ import {
   FaRobot,
   FaCloud,
 } from "react-icons/fa";
+import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
 
 const services = [
   {
@@ -66,40 +66,28 @@ function Services() {
     <section id="services" className="bg-[#24282c] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8 lg:py-28">
       <div className="mx-auto max-w-7xl">
         {/* TITLE */}
-        <Motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-10 text-center sm:mb-14 lg:mb-20"
-        >
-          <p className="text-yellow-400 tracking-widest mb-3">WHAT I DO</p>
-          <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl">
-            Areas of Learning & Practice
-          </h2>
-        </Motion.div>
+        <SectionHeading
+          eyebrow="WHAT I DO"
+          title="Areas of Learning & Practice"
+          className="mb-10 sm:mb-14 lg:mb-20"
+        />
 
         {/* GRID */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {services.map((s, i) => (
-            <Motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.08 }}
-              viewport={{ once: true }}
-              className="rounded-xl border border-transparent bg-[#1f2226] p-5 text-center transition duration-300 hover:border-yellow-400 sm:p-7 lg:hover:scale-[1.03]"
-            >
-              <div className="text-yellow-400 text-4xl mb-5 flex justify-center">
-                {s.icon}
+            <SpotlightCard key={i} delay={i * 0.05} hoverLift={-6}>
+              <div className="p-5 text-center sm:p-7">
+                <div className="mb-5 flex justify-center text-4xl text-yellow-400 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
+                  {s.icon}
+                </div>
+
+                <h3 className="mb-3 text-xl font-semibold">{s.title}</h3>
+
+                <p className="text-sm leading-relaxed text-gray-400">
+                  {s.desc}
+                </p>
               </div>
-
-              <h3 className="text-xl font-semibold mb-3">{s.title}</h3>
-
-              <p className="text-gray-400 text-sm leading-relaxed">
-                {s.desc}
-              </p>
-            </Motion.div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

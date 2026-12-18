@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
 import { FaGithub, FaTimes } from "react-icons/fa";
+import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
 import procurax from "../assets/procurax.png";
 import walletx from "../assets/walletx.png";
 import portfolioImg from "../assets/aakashPort.png";
@@ -90,32 +91,23 @@ function Projects() {
       <div className="mx-auto max-w-7xl">
 
         {/* TITLE */}
-        <Motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-10 text-center sm:mb-14 lg:mb-16"
-        >
-          <p className="text-yellow-400 tracking-widest mb-3">PROJECTS</p>
-          <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl">
-            Practical Projects
-          </h2>
-        </Motion.div>
+        <SectionHeading
+          eyebrow="PROJECTS"
+          title="Practical Projects"
+        />
 
         {/* GRID */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
 
           {projects.map((project, i) => (
-            <Motion.article
+            <SpotlightCard
               key={i}
+              as="article"
+              delay={i * 0.07}
+              hoverLift={-6}
               role="button"
               tabIndex={0}
               aria-label={`View details for ${project.title}`}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              viewport={{ once: true }}
               onClick={() => setActiveProject(project)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
@@ -123,47 +115,49 @@ function Projects() {
                   setActiveProject(project);
                 }
               }}
-              className="group relative cursor-pointer overflow-hidden rounded-xl border border-transparent bg-[#1f2226] text-left shadow-lg transition hover:border-yellow-400 focus-visible:border-yellow-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#2f3338]"
+              className="cursor-pointer text-left shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#2f3338]"
             >
 
               {/* IMAGE */}
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                decoding="async"
-                className="h-44 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-48"
-              />
+              <div className="relative overflow-hidden">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-44 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-48"
+                />
 
-              {/* OVERLAY */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 flex h-44 items-center justify-center bg-black/60 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100 sm:h-48">
-                <p className="text-yellow-400 font-semibold">
-                  View Details
-                </p>
+                {/* OVERLAY */}
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <span className="rounded-full border border-yellow-400/60 bg-black/50 px-4 py-1.5 text-sm font-semibold text-yellow-400 backdrop-blur-sm">
+                    View Details
+                  </span>
+                </div>
               </div>
 
               {/* CONTENT */}
               <div className="p-5">
-                <h3 className="text-lg font-semibold mb-2">
+                <h3 className="mb-2 text-lg font-semibold">
                   {project.title}
                 </h3>
 
-                <p className="text-gray-400 text-sm line-clamp-2">
+                <p className="line-clamp-2 text-sm text-gray-400">
                   {project.desc}
                 </p>
 
-                <div className="flex flex-wrap gap-2 mt-3">
+                <div className="mt-3 flex flex-wrap gap-2">
                   {project.tech.map((t, idx) => (
                     <span
                       key={idx}
-                      className="text-xs bg-yellow-400/10 text-yellow-400 px-2 py-1 rounded"
+                      className="rounded bg-yellow-400/10 px-2 py-1 text-xs text-yellow-400"
                     >
                       {t}
                     </span>
                   ))}
                 </div>
               </div>
-            </Motion.article>
+            </SpotlightCard>
           ))}
 
         </div>

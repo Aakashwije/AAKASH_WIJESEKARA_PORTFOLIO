@@ -1,6 +1,9 @@
 import { useRef, useState } from "react";
+import { motion as Motion } from "framer-motion";
 import emailjs from "emailjs-com";
 import { Toaster, toast } from "react-hot-toast";
+import { Magnetic, SectionHeading } from "./MotionPrimitives";
+import { EASE_OUT_EXPO } from "./motionConstants";
 
 function Contact() {
   const form = useRef();
@@ -49,11 +52,23 @@ function Contact() {
 
       <div className="mx-auto max-w-3xl">
 
-        <h2 className="mb-10 text-center text-3xl font-bold text-white sm:text-4xl md:text-left">
-          Contact <span className="text-yellow-400">Me</span>
-        </h2>
+        <SectionHeading
+          eyebrow="GET IN TOUCH"
+          title="Contact"
+          accent="Me"
+          align="left"
+          className="mb-10"
+        />
 
-        <form ref={form} onSubmit={sendEmail} className="space-y-6">
+        <Motion.form
+          ref={form}
+          onSubmit={sendEmail}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+          viewport={{ once: true, amount: 0.25 }}
+          className="space-y-6"
+        >
 
           <input
             type="text"
@@ -62,7 +77,7 @@ function Contact() {
             aria-label="Your name"
             required
             placeholder="Your Name"
-            className="w-full rounded-md bg-[#1f2329] px-4 py-3.5 text-base text-white outline-none placeholder:text-gray-500 focus:ring-2 focus:ring-yellow-400 sm:px-5 sm:py-4"
+            className="w-full rounded-md border border-white/5 bg-[#1f2329] px-4 py-3.5 text-base text-white outline-none transition duration-300 placeholder:text-gray-500 focus:border-yellow-400/50 focus:ring-2 focus:ring-yellow-400 sm:px-5 sm:py-4"
           />
 
           <input
@@ -72,7 +87,7 @@ function Contact() {
             aria-label="Your email"
             required
             placeholder="Your Email"
-            className="w-full rounded-md bg-[#1f2329] px-4 py-3.5 text-base text-white outline-none placeholder:text-gray-500 focus:ring-2 focus:ring-yellow-400 sm:px-5 sm:py-4"
+            className="w-full rounded-md border border-white/5 bg-[#1f2329] px-4 py-3.5 text-base text-white outline-none transition duration-300 placeholder:text-gray-500 focus:border-yellow-400/50 focus:ring-2 focus:ring-yellow-400 sm:px-5 sm:py-4"
           />
 
           <textarea
@@ -81,21 +96,23 @@ function Contact() {
             aria-label="Your message"
             required
             placeholder="Your Message"
-            className="w-full resize-y rounded-md bg-[#1f2329] px-4 py-3.5 text-base text-white outline-none placeholder:text-gray-500 focus:ring-2 focus:ring-yellow-400 sm:px-5 sm:py-4"
+            className="w-full resize-y rounded-md border border-white/5 bg-[#1f2329] px-4 py-3.5 text-base text-white outline-none transition duration-300 placeholder:text-gray-500 focus:border-yellow-400/50 focus:ring-2 focus:ring-yellow-400 sm:px-5 sm:py-4"
           />
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="flex min-h-12 w-full items-center justify-center gap-3 border-2 border-yellow-400 px-4 py-3 font-semibold text-yellow-400 transition-all duration-300 hover:bg-yellow-400 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:opacity-60 sm:w-auto sm:px-10 sm:py-4"
-          >
-            {loading && (
-              <span className="w-5 h-5 border-2 border-yellow-400 border-t-transparent rounded-full animate-spin"></span>
-            )}
-            {loading ? "Sending..." : "Send Message"}
-          </button>
+          <Magnetic className="w-full sm:w-auto">
+            <button
+              type="submit"
+              disabled={loading}
+              className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-3 border-2 border-yellow-400 px-4 py-3 font-semibold text-yellow-400 transition-all duration-300 hover:bg-yellow-400 hover:text-black hover:shadow-[0_0_24px_rgba(250,204,21,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 disabled:opacity-60 sm:w-auto sm:px-10 sm:py-4"
+            >
+              {loading && (
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-yellow-400 border-t-transparent"></span>
+              )}
+              {loading ? "Sending..." : "Send Message"}
+            </button>
+          </Magnetic>
 
-        </form>
+        </Motion.form>
       </div>
     </section>
   );
