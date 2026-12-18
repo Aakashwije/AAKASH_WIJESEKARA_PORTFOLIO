@@ -1,4 +1,7 @@
-import { motion as Motion } from "framer-motion";
+import { useRef } from "react";
+import { motion as Motion, useScroll, useSpring } from "framer-motion";
+import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
+import { EASE_OUT_EXPO } from "./motionConstants";
 
 const educationData = [
   {
@@ -25,82 +28,104 @@ const educationData = [
     place: "Royal College, Colombo 07",
     desc: "Served as a Senior Prefect and actively participated in sports and leadership activities alongside academics.",
   },
-
 ];
 
 function Education() {
+  const timelineRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 75%", "end 70%"],
+  });
+  const lineScaleY = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
   return (
     <section
       id="education"
       className="glow-hover bg-[#2b2f33] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-6xl">
-
         {/* Section Title */}
-        <Motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-12 text-center sm:mb-16 lg:mb-20"
-        >
-          <p className="text-yellow-400 tracking-widest mb-3">EDUCATION</p>
-          <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl">
-            My Academic Journey
-          </h2>
-        </Motion.div>
+        <SectionHeading
+          eyebrow="EDUCATION"
+          title="My Academic Journey"
+          className="mb-12 sm:mb-16 lg:mb-20"
+        />
 
         {/* Timeline */}
-        <div className="relative">
+        <div ref={timelineRef} className="relative">
+          {/* Background Track */}
+          <div className="absolute bottom-0 left-2 top-0 w-[2px] bg-yellow-400/15 md:left-1/2 md:-translate-x-1/2" />
 
-          {/* Vertical Line */}
-          <div className="absolute bottom-0 left-2 top-0 w-[2px] bg-yellow-400/30 md:left-1/2 md:-translate-x-1/2" />
+          {/* Scroll-Drawn Glowing Line */}
+          <Motion.div
+            aria-hidden="true"
+            style={{ scaleY: lineScaleY }}
+            className="absolute bottom-0 left-2 top-0 w-[2px] origin-top bg-gradient-to-b from-yellow-300 via-yellow-400 to-amber-500 shadow-[0_0_12px_rgba(250,204,21,0.65)] md:left-1/2 md:-translate-x-1/2"
+          />
 
           <div className="space-y-10 sm:space-y-14 lg:space-y-20">
-
             {educationData.map((item, index) => (
-              <Motion.div
+              <div
                 key={index}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className={`relative flex flex-col pl-8 md:flex-row md:pl-0 ${index % 2 === 0 ? "md:justify-start" : "md:justify-end"
-                  }`}
+                className={`relative flex flex-col pl-8 md:flex-row md:pl-0 ${
+                  index % 2 === 0 ? "md:justify-start" : "md:justify-end"
+                }`}
               >
-
-                {/* Dot */}
-                <span className="absolute left-2 z-10 size-5 -translate-x-1/2 rounded-full border-4 border-[#2b2f33] bg-yellow-400 md:left-1/2" />
+                {/* Animated Milestone Dot */}
+                <Motion.span
+                  initial={{ scale: 0, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 380,
+                    damping: 20,
+                    delay: 0.08,
+                  }}
+                  viewport={{ once: true, amount: 0.5 }}
+                  className="absolute left-2 z-10 size-5 -translate-x-1/2 rounded-full border-4 border-[#2b2f33] bg-yellow-400 shadow-[0_0_14px_rgba(250,204,21,0.85)] md:left-1/2"
+                />
 
                 {/* Card */}
-                <div
-                  className={`bg-[#1f2226] rounded-xl p-5 sm:p-6 w-full md:w-[45%]
-                    border border-transparent
-                    hover:border-yellow-400
-                    transition-all duration-300
-                    ${index % 2 === 0
-                      ? "md:mr-auto md:text-right"
-                      : "md:ml-auto md:text-left"
-                    }`}
+                <Motion.div
+                  initial={{
+                    opacity: 0,
+                    x: index % 2 === 0 ? -36 : 36,
+                  }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  className={`w-full md:w-[45%] ${
+                    index % 2 === 0 ? "md:mr-auto" : "md:ml-auto"
+                  }`}
                 >
-                  <p className="text-yellow-400 text-sm mb-1">{item.year}</p>
+                  <SpotlightCard hoverLift={-4}>
+                    <div
+                      className={`p-5 sm:p-6 ${
+                        index % 2 === 0 ? "md:text-right" : "md:text-left"
+                      }`}
+                    >
+                      <p className="mb-1 text-sm font-medium text-yellow-400">
+                        {item.year}
+                      </p>
 
-                  <h3 className="text-xl font-semibold mb-1">
-                    {item.title}
-                  </h3>
+                      <h3 className="mb-1 text-xl font-semibold">
+                        {item.title}
+                      </h3>
 
-                  <p className="text-gray-400 mb-3">
-                    {item.place}
-                  </p>
+                      <p className="mb-3 text-gray-400">{item.place}</p>
 
-                  <p className="text-gray-300 leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-
-              </Motion.div>
+                      <p className="leading-relaxed text-gray-300">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </SpotlightCard>
+                </Motion.div>
+              </div>
             ))}
-
           </div>
         </div>
       </div>

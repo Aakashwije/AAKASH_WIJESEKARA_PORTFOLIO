@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion as Motion } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion as Motion } from "framer-motion";
 import ScrollTop from "./components/ScrollTop.jsx";
 import Loader from "./components/Loader.jsx";
 import Navbar from "./components/Navbar.jsx";
+import { ScrollProgress } from "./components/MotionPrimitives.jsx";
 import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Services from "./components/Services.jsx";
 import Experience from "./components/Experience.jsx";
+import OpenSource from "./components/OpenSource.jsx";
 import Portfolio from "./components/Portfolio.jsx";
 import Education from "./components/Education.jsx";
 import Achievements from "./components/Achievements.jsx";
@@ -45,7 +47,8 @@ function App() {
   }, []);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <ScrollProgress />
       <Navbar />
       <ScrollTop />
 
@@ -55,14 +58,15 @@ function App() {
 
       {!loading && (
         <Motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <Hero />
           <About />
           <Services />
           <Experience />
+          <OpenSource />
           <Portfolio />
           <Education />
           <Achievements />
@@ -72,7 +76,7 @@ function App() {
           <Footer />
         </Motion.div>
       )}
-    </>
+    </MotionConfig>
   );
 }
 

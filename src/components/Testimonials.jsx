@@ -1,6 +1,7 @@
 import riyaz from "../assets/riyaz.jpeg";
 import chinthaka from "../assets/chinthaka.jpg";
 import { FaPhoneAlt, FaEnvelope } from "react-icons/fa";
+import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
 
 function Testimonials() {
   const testimonials = [
@@ -29,52 +30,60 @@ function Testimonials() {
   return (
     <section id="testimonials" className="bg-[#1f2329] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
       <div className="mx-auto max-w-6xl">
-        <h2 className="mb-10 text-center text-3xl font-bold text-white sm:mb-12 sm:text-4xl">
-          Testimonials <span className="text-yellow-400">Reviews</span>
-        </h2>
+        <SectionHeading
+          eyebrow="ENDORSEMENTS"
+          title="Testimonials"
+          accent="Reviews"
+          className="mb-10 sm:mb-12"
+        />
 
         <div className="grid gap-6 md:grid-cols-2 lg:gap-10">
           {testimonials.map((t, index) => (
-            <div
+            <SpotlightCard
               key={index}
-              className="rounded-xl border border-yellow-400/30 bg-[#2b2f36] p-5 shadow-lg transition-all duration-300 hover:border-yellow-400 sm:p-8"
+              delay={index * 0.12}
+              hoverLift={-5}
+              surfaceClassName="bg-[#2b2f36]"
+              className="shadow-lg"
             >
-              <div className="flex flex-col sm:flex-row items-center gap-5 mb-6 text-center sm:text-left">
-                <img
-                  src={t.image}
-                  alt={t.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-20 h-20 rounded-full object-cover border-2 border-yellow-400 mx-auto sm:mx-0"
-                />
+              <div className="flex h-full flex-col p-5 sm:p-8">
+                <div className="mb-6 flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    loading="lazy"
+                    decoding="async"
+                    className="mx-auto h-20 w-20 rounded-full border-2 border-yellow-400 object-cover transition-transform duration-300 group-hover:scale-105 sm:mx-0"
+                  />
 
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-xl font-semibold text-white">{t.name}</h3>
-                  <p className="text-yellow-400 text-sm">{t.role}</p>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="text-xl font-semibold text-white">{t.name}</h3>
+                    <p className="text-sm text-yellow-400">{t.role}</p>
+                  </div>
+                </div>
+
+                <p className="mb-6 text-left leading-relaxed text-gray-300">
+                  &ldquo;{t.description}&rdquo;
+                </p>
+
+                <div className="mt-auto flex flex-col items-center space-y-3 text-center text-gray-300 sm:items-start sm:text-left">
+                  <div className="flex items-center justify-center gap-3 sm:justify-start">
+                    <FaPhoneAlt className="text-yellow-400" />
+                    <span className="font-medium text-white">{t.phone}</span>
+                  </div>
+
+                  <div className="flex min-w-0 items-center justify-center gap-3 sm:justify-start">
+                    <FaEnvelope className="text-yellow-400" />
+                    <a
+                      href={`mailto:${t.email}`}
+                      className="min-w-0 break-all text-yellow-400 hover:underline"
+                    >
+                      {t.email}
+                    </a>
+                  </div>
                 </div>
               </div>
-
-            <p className="mb-6 text-left leading-relaxed text-gray-300">
-  "{t.description}"
-</p>
-
-              <div className="space-y-3 text-gray-300 flex flex-col items-center sm:items-start text-center sm:text-left">
-  <div className="flex items-center justify-center gap-3 sm:justify-start">
-    <FaPhoneAlt className="text-yellow-400" />
-    <span className="text-white font-medium">{t.phone}</span>
-  </div>
-
-  <div className="flex min-w-0 items-center justify-center gap-3 sm:justify-start">
-    <FaEnvelope className="text-yellow-400" />
-    <a
-      href={`mailto:${t.email}`}
-      className="min-w-0 break-all text-yellow-400 hover:underline"
-    >
-      {t.email}
-    </a>
-  </div>
-</div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

@@ -1,5 +1,31 @@
-import { motion as Motion } from "framer-motion";
-import { FaCertificate } from "react-icons/fa";
+import {
+  FaCertificate,
+  FaCodeBranch,
+  FaExternalLinkAlt,
+  FaMicrochip,
+} from "react-icons/fa";
+import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
+
+const programs = [
+  {
+    title: "NVIDIA 6G Developer Program",
+    org: "NVIDIA Developer Relations · Approved Member",
+    date: "Dec 2026",
+    desc: "Accepted into NVIDIA's 6G Developer Program with access to NVIDIA AI Aerial libraries, 6G software releases, technical training, and the Aerial developer ecosystem.",
+    link: "https://developer.nvidia.com/6g-developer-program",
+    linkLabel: "Program Details",
+    icon: <FaMicrochip className="text-3xl text-yellow-400" />,
+  },
+  {
+    title: "Apache Fineract Contributor",
+    org: "Apache Software Foundation · PR #7038 Merged",
+    date: "Nov 2026",
+    desc: "Official contributor to Apache Fineract (FINERACT-3076), migrating native SQL currency queries to type-safe QueryDSL with full backward compatibility and 94/94 passing CI checks.",
+    link: "https://github.com/apache/fineract/pull/7038",
+    linkLabel: "View Merged PR",
+    icon: <FaCodeBranch className="text-3xl text-yellow-400" />,
+  },
+];
 
 const certificates = [
   {
@@ -72,65 +98,79 @@ function Certificates() {
     >
       <div className="mx-auto max-w-7xl">
         {/* TITLE */}
-        <Motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-10 text-center sm:mb-14 lg:mb-16"
-        >
-          <p className="text-yellow-400 tracking-widest mb-3">CERTIFICATES</p>
-          <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl">
-            My Achievements
-          </h2>
-        </Motion.div>
+        <SectionHeading
+          eyebrow="PROGRAMS & CERTIFICATES"
+          title="My Achievements"
+        />
+
+        {/* FEATURED DEVELOPER PROGRAMS & RECOGNITION */}
+        <div className="mb-10 grid gap-6 md:grid-cols-2 lg:mb-12 lg:gap-8">
+          {programs.map((item, i) => (
+            <SpotlightCard key={item.title} delay={i * 0.1} hoverLift={-5}>
+              <div className="flex h-full flex-col p-6 text-left sm:p-8">
+                <div className="mb-4 flex items-start justify-between gap-4">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-yellow-400/10 transition-transform duration-300 group-hover:scale-110">
+                    {item.icon}
+                  </div>
+                  <span className="rounded-full bg-yellow-400/10 px-3 py-1 text-xs font-medium text-yellow-400">
+                    {item.date}
+                  </span>
+                </div>
+
+                <h3 className="mb-1 text-xl font-bold text-white">
+                  {item.title}
+                </h3>
+                <p className="mb-3 text-sm font-medium text-yellow-400">
+                  {item.org}
+                </p>
+                <p className="mb-6 text-sm leading-relaxed text-gray-300">
+                  {item.desc}
+                </p>
+
+                <div className="mt-auto">
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded border border-yellow-400 px-4 py-2 text-sm font-semibold text-yellow-400 transition hover:bg-yellow-400 hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300"
+                  >
+                    <span>{item.linkLabel}</span>
+                    <FaExternalLinkAlt className="text-xs" />
+                  </a>
+                </div>
+              </div>
+            </SpotlightCard>
+          ))}
+        </div>
 
         {/* GRID */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {certificates.map((cert, i) => (
-            <Motion.div
-              key={i}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              viewport={{ once: true }}
-              className="
-    bg-[#1f2226] rounded-xl p-5 sm:p-7 text-center
-    border border-transparent
-    hover:border-yellow-400
-    transition-all duration-300
-  "
-            >
-              {/* Center Icon */}
-              <div className="flex justify-center mb-4">
-                <FaCertificate className="text-yellow-400 text-4xl" />
+            <SpotlightCard key={i} delay={(i % 3) * 0.06} hoverLift={-5}>
+              <div className="flex h-full flex-col p-5 text-center sm:p-7">
+                {/* Center Icon */}
+                <div className="mb-4 flex justify-center">
+                  <FaCertificate className="text-4xl text-yellow-400 transition-transform duration-300 group-hover:scale-110" />
+                </div>
+
+                <h3 className="mb-1 text-lg font-semibold">{cert.title}</h3>
+
+                <p className="mb-6 text-sm text-gray-400">{cert.org}</p>
+
+                {/* Center Button */}
+                <div className="mt-auto">
+                  <a
+                    href={cert.file}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mx-auto inline-flex min-h-11 items-center justify-center gap-2 rounded border border-yellow-400 px-3 py-2 text-sm text-yellow-400 transition hover:bg-yellow-400 hover:text-black sm:px-4 sm:text-base"
+                  >
+                    View Certificate
+                    <FaExternalLinkAlt className="text-xs" />
+                  </a>
+                </div>
               </div>
-
-              <h3 className="text-lg font-semibold mb-1">
-                {cert.title}
-              </h3>
-
-              <p className="text-gray-400 text-sm mb-6">
-                {cert.org}
-              </p>
-
-              {/* Center Button */}
-              <a
-                href={cert.file}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="
-      inline-flex min-h-11 items-center justify-center gap-2
-      border border-yellow-400 text-yellow-400
-      px-3 sm:px-4 py-2 rounded text-sm sm:text-base
-      hover:bg-yellow-400 hover:text-black transition
-      mx-auto
-    "
-              >
-                👁 View Certificate
-              </a>
-            </Motion.div>
-
+            </SpotlightCard>
           ))}
         </div>
       </div>

@@ -1,14 +1,12 @@
-import { motion as Motion } from "framer-motion";
 import {
   FaStar,
   FaMedal,
-  FaRunning,
-  FaUsers,
   FaFlag,
   FaTrophy,
   FaCrown,
   FaShieldAlt,
 } from "react-icons/fa";
+import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
 
 
 const activities = [
@@ -79,55 +77,30 @@ function Activities() {
       <div className="mx-auto max-w-7xl">
 
         {/* TITLE */}
-        <Motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="mb-10 text-center sm:mb-14 lg:mb-16"
-        >
-          <p className="text-yellow-400 tracking-widest mb-3">
-            ACTIVITIES & LEADERSHIP
-          </p>
-          <h2 className="text-3xl font-bold sm:text-4xl lg:text-5xl">
-            Beyond Academics
-          </h2>
-        </Motion.div>
+        <SectionHeading
+          eyebrow="ACTIVITIES & LEADERSHIP"
+          title="Beyond Academics"
+        />
 
         {/* CARDS GRID */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-
           {activities.map((item, i) => (
-            <Motion.div
-  key={i}
-  initial={{ opacity: 0, y: 40 }}
-  whileInView={{ opacity: 1, y: 0 }}
-  transition={{ duration: 0.6, delay: i * 0.1 }}
-  viewport={{ once: true }}
-  className="
-    bg-[#1f2226] rounded-xl p-5 sm:p-6 text-center
-    border border-transparent
-    hover:border-yellow-400
-    transition-all duration-300 
-  "
->
-  <div className="flex justify-center mb-4">
-    <span className="text-yellow-400 text-4xl">
-      {item.icon}
-    </span>
-  </div>
+            <SpotlightCard key={i} delay={(i % 4) * 0.06} hoverLift={-6}>
+              <div className="p-5 text-center sm:p-6">
+                <div className="mb-4 flex justify-center">
+                  <span className="text-4xl text-yellow-400 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
+                    {item.icon}
+                  </span>
+                </div>
 
-  <h3 className="text-lg font-semibold mb-3">
-    {item.title}
-  </h3>
+                <h3 className="mb-3 text-lg font-semibold">{item.title}</h3>
 
-  <p className="text-gray-400 text-sm leading-relaxed">
-    {item.desc}
-  </p>
-</Motion.div>
-
+                <p className="text-sm leading-relaxed text-gray-400">
+                  {item.desc}
+                </p>
+              </div>
+            </SpotlightCard>
           ))}
-
         </div>
       </div>
     </section>
