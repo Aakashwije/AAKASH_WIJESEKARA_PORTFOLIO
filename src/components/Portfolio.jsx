@@ -1,24 +1,43 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
-import { FaGithub, FaTimes } from "react-icons/fa";
+import { FaEye, FaFilePdf, FaGithub, FaTimes } from "react-icons/fa";
 import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
 import procurax from "../assets/procurax.png";
 import walletx from "../assets/walletx.png";
-import portfolioImg from "../assets/aakashPort.png";
 import intimate from "../assets/intimate.png";
 import enerbide from "../assets/enerbrige.png";
-import SRS from "../assets/SRS.png";
 
 
 const projects = [
   {
     title: "ProcuraX – Mobile App + Web Admin Dashboard (ICC)",
     desc: "A smart procurement and construction management system featuring a mobile app for project teams and a web-based admin dashboard for approvals, role management, project tracking, and procurement updates. Supports role-based access control and Google Sheets procurement link integration for real-time project visibility.",
-    tech: ["Flutter", "Dart", "Next.js", "Tailwind CSS", "MongoDB", "FireBase", "Git", "TensorFlow", "Python", "Twilio"],
+    tech: ["Flutter", "Dart", "Next.js", "Tailwind CSS", "MongoDB", "Firebase", "Git", "TensorFlow", "Python", "Twilio"],
     github: "https://github.com/Aakashwije/ICC_ProcuraX.git",
     image: procurax,
-  }
-  ,
+  },
+  {
+    title: "SquashIQ – AI Computer Vision Squash Analytics",
+    desc: "An AI-powered computer vision platform for real-time squash player tracking, movement analysis, court heatmaps, and performance analytics — combining machine learning with competitive squash insights.",
+    tech: ["Python", "Computer Vision", "AI / ML", "Real-Time Analytics", "Heatmaps"],
+    github: "https://github.com/Aakashwije/SquashIQ",
+    banner: {
+      label: "AI · COMPUTER VISION",
+      accent: "from-yellow-400/25 via-amber-500/15 to-[#1f2226]",
+      icon: <FaEye className="text-4xl text-yellow-400" />,
+    },
+  },
+  {
+    title: "MD2PDF – Markdown to Typeset PDF Engine",
+    desc: "Converts Markdown into professionally typeset PDFs with full support for GitHub Flavored Markdown, Mermaid diagrams, KaTeX math, and syntax highlighting — rendered via headless Chromium with deterministic pagination.",
+    tech: ["TypeScript", "Headless Chromium", "Mermaid", "KaTeX", "PDF Engine"],
+    github: "https://github.com/Aakashwije/MD2PDF",
+    banner: {
+      label: "TYPESCRIPT · DOCUMENT ENGINE",
+      accent: "from-emerald-400/25 via-teal-500/15 to-[#1f2226]",
+      icon: <FaFilePdf className="text-4xl text-emerald-400" />,
+    },
+  },
   {
     title: "Wallet X – Smart Money Management App",
     desc: "A smart personal finance mobile app to track income, expenses, budgets, and transactions with a clean dashboard UI. Built with secure authentication using Clerk and a Node.js backend connected to a MySQL database for reliable data storage and management.",
@@ -26,41 +45,20 @@ const projects = [
     github: "https://github.com/Aakashwije/walletX.git",
     image: walletx,
   },
-
-  {
-    title: "Personal Portfolio Website",
-    desc: "Responsive portfolio website showcasing academic projects, skills and personal profile with clean UI and smooth navigation.",
-    tech: ["React", "CSS", "Tailwind CSS"],
-    github: "https://github.com/Aakashwije/AAKASH_WIJESEKARA_PORTFOLIO.git",
-    image: portfolioImg,
-  },
   {
     title: "Intimate Hygiene Enterprise Web Platform",
-    desc: "Designed and developed a dynamic web platform for intimate hygiene enterprises using React. Implemented interactive UI components for enhanced user engagement and smooth navigation. Applied responsive design principles to ensure accessibility across multiple devices, integrating modern web technologies including HTML, CSS, and JavaScript for a performant and visually appealing experience.",
+    desc: "Designed and developed a dynamic web platform for intimate hygiene enterprises using React. Implemented interactive UI components for enhanced user engagement and smooth navigation, applying responsive design principles across devices.",
     tech: ["React", "HTML", "CSS", "JavaScript"],
-    github: "https://github.com/your-github-link-here",
+    github: "https://github.com/Aakashwije/INTIMATE_HYGIENE",
     image: intimate,
   },
   {
-    title: "Climate Action Web Platform",
+    title: "Climate Action Web Platform (EnerBridge)",
     desc: "Designed and developed a dynamic web platform for climate action using HTML, CSS, and JavaScript. Implemented interactive UI components for data visualization and user engagement, with responsive design to ensure accessibility across different devices.",
     tech: ["HTML", "CSS", "JavaScript"],
     github: "https://github.com/Aakashwije/ENERBRIDGE.git",
     image: enerbide,
   },
-  {
-    title: "Student Management System",
-    desc: "Developed a Student Management System application to manage student records efficiently, including adding, updating, searching, and deleting student details. Implemented a user-friendly interface with validation and structured data handling to ensure accuracy and smooth system performance.",
-    tech: ["C#", ".NET", "Windows Forms", "SQL Server"],
-    github: "https://github.com/Aakashwije/STUDENT_ENROLEMT_SYSTEM_C-.git",
-    image: SRS,
-  },
-
-
-
-
-
-
 ];
 
 function Projects() {
@@ -118,15 +116,28 @@ function Projects() {
               className="cursor-pointer text-left shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#2f3338]"
             >
 
-              {/* IMAGE */}
+              {/* IMAGE / STYLED BANNER */}
               <div className="relative overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-44 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-48"
-                />
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-44 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-48"
+                  />
+                ) : (
+                  <div
+                    className={`flex h-44 w-full flex-col items-center justify-center gap-3 bg-gradient-to-br ${project.banner.accent} px-4 transition duration-500 group-hover:scale-105 sm:h-48`}
+                  >
+                    <div className="flex size-16 items-center justify-center rounded-2xl border border-white/10 bg-[#1f2226]/80 shadow-lg">
+                      {project.banner.icon}
+                    </div>
+                    <span className="text-[11px] font-semibold tracking-[0.2em] text-gray-300">
+                      {project.banner.label}
+                    </span>
+                  </div>
+                )}
 
                 {/* OVERLAY */}
                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/60 opacity-0 transition duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -194,11 +205,24 @@ function Projects() {
                 <FaTimes size={20} />
               </button>
 
-              <img
-                src={activeProject.image}
-                alt={activeProject.title}
-                className="mb-4 h-40 w-full rounded-lg object-cover sm:h-52"
-              />
+              {activeProject.image ? (
+                <img
+                  src={activeProject.image}
+                  alt={activeProject.title}
+                  className="mb-4 h-40 w-full rounded-lg object-cover sm:h-52"
+                />
+              ) : (
+                <div
+                  className={`mb-4 flex h-40 w-full flex-col items-center justify-center gap-3 rounded-lg bg-gradient-to-br ${activeProject.banner.accent} sm:h-52`}
+                >
+                  <div className="flex size-16 items-center justify-center rounded-2xl border border-white/10 bg-[#1f2226]/80 shadow-lg">
+                    {activeProject.banner.icon}
+                  </div>
+                  <span className="text-xs font-semibold tracking-[0.2em] text-gray-300">
+                    {activeProject.banner.label}
+                  </span>
+                </div>
+              )}
 
               <h3 id="project-dialog-title" className="mb-2 pr-9 text-xl font-bold sm:text-2xl">
                 {activeProject.title}

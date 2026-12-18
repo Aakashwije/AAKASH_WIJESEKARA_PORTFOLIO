@@ -1,10 +1,14 @@
 import {
   FaCodeBranch,
+  FaCrown,
   FaExternalLinkAlt,
   FaGithub,
+  FaGlobe,
   FaLayerGroup,
   FaMicrochip,
+  FaTerminal,
 } from "react-icons/fa";
+import { SiKubernetes } from "react-icons/si";
 import {
   AnimatedCounter,
   SectionHeading,
@@ -16,21 +20,86 @@ const highlights = [
     count: 37,
     suffix: "+",
     label: "Merged Open-Source PRs",
-    sub: "Across WSO2 & Apache Fineract",
+    sub: "WSO2 & Apache Fineract",
     icon: <FaCodeBranch className="text-2xl text-yellow-400" />,
+  },
+  {
+    count: 2,
+    suffix: "",
+    label: "Maintained Organizations",
+    sub: "GitDojo & KubeDojo",
+    icon: <FaCrown className="text-2xl text-yellow-400" />,
   },
   {
     count: 3,
     suffix: "",
     label: "Enterprise Repositories",
-    sub: "AI Gateways, API Platform & FinTech",
+    sub: "AI Gateways & FinTech",
     icon: <FaLayerGroup className="text-2xl text-yellow-400" />,
   },
   {
     value: "NVIDIA 6G",
-    label: "Developer Program Member",
-    sub: "AI Aerial & 6G Research Ecosystem",
+    label: "Developer Program",
+    sub: "AI Aerial & 6G Ecosystem",
     icon: <FaMicrochip className="text-2xl text-yellow-400" />,
+  },
+];
+
+const maintainedOrgs = [
+  {
+    org: "GitDojo",
+    handle: "gitdojolearn/GitDojo",
+    role: "Maintainer · Open-Source Organization",
+    badge: "Maintainer",
+    icon: <FaTerminal className="text-2xl text-cyan-400" />,
+    glowColor: "34, 211, 238",
+    summary:
+      "Open-source interactive Git learning platform where developers learn Git by running real commands in safe browser-based repositories with live internal graph visualizations.",
+    bullets: [
+      "Powered by a real in-browser Git engine (isomorphic-git) with integrated terminal, code editor, 7 courses, and 17 real-world challenges.",
+      "Includes state-based objective validation, progressive hints, plain-language error explanations, and WSO2 Identity Platform sync.",
+    ],
+    tech: ["TypeScript", "isomorphic-git", "React", "Developer Tools", "WSO2 Identity"],
+    links: [
+      {
+        label: "Live Demo",
+        href: "https://git-dojo-drab.vercel.app",
+        isDemo: true,
+      },
+      {
+        label: "Repository",
+        href: "https://github.com/gitdojolearn/GitDojo",
+      },
+      {
+        label: "Organization",
+        href: "https://github.com/gitdojolearn",
+      },
+    ],
+  },
+  {
+    org: "KubeDojo",
+    handle: "kubedojolearn/kubedojo",
+    role: "Maintainer · Open-Source Organization",
+    badge: "Maintainer",
+    icon: <SiKubernetes className="text-2xl text-blue-400" />,
+    glowColor: "96, 165, 250",
+    summary:
+      "Open-source, interactive Kubernetes learning platform built in Go featuring hands-on labs, kubectl challenges, cluster visualization, and gamified learning.",
+    bullets: [
+      "Helps developers master Kubernetes workflows through practical kubectl exercises and live cluster topology visualization.",
+      "Co-maintaining architecture, lab content, and repository governance under the kubedojolearn GitHub organization.",
+    ],
+    tech: ["Go", "Kubernetes", "kubectl", "Docker", "Interactive Labs"],
+    links: [
+      {
+        label: "Repository",
+        href: "https://github.com/kubedojolearn/kubedojo",
+      },
+      {
+        label: "Organization",
+        href: "https://github.com/kubedojolearn",
+      },
+    ],
   },
 ];
 
@@ -134,7 +203,7 @@ function OpenSource() {
         />
 
         {/* IMPACT SUMMARY */}
-        <div className="mb-10 grid gap-4 sm:grid-cols-3 sm:gap-6 lg:mb-12">
+        <div className="mb-10 grid gap-4 sm:grid-cols-2 lg:mb-12 lg:grid-cols-4 sm:gap-5">
           {highlights.map((item, i) => (
             <SpotlightCard key={item.label} delay={i * 0.08} hoverLift={-4}>
               <div className="flex items-center gap-4 p-5">
@@ -159,7 +228,96 @@ function OpenSource() {
           ))}
         </div>
 
+        {/* MAINTAINED ORGANIZATIONS */}
+        <div className="mb-10 lg:mb-12">
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-yellow-400">
+            Maintained Open-Source Organizations
+          </p>
+          <div className="grid gap-6 md:grid-cols-2 lg:gap-8">
+            {maintainedOrgs.map((item, i) => (
+              <SpotlightCard
+                key={item.org}
+                as="article"
+                glowColor={item.glowColor}
+                delay={i * 0.1}
+                hoverLift={-6}
+              >
+                <div className="flex h-full flex-col p-5 sm:p-7">
+                  <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+                    <div className="flex items-center gap-3">
+                      <div className="flex size-11 shrink-0 items-center justify-center rounded-lg bg-white/5 transition-transform duration-300 group-hover:scale-110">
+                        {item.icon}
+                      </div>
+                      <div>
+                        <h3 className="text-xl font-bold text-white">
+                          {item.org}
+                        </h3>
+                        <p className="text-xs text-gray-400">{item.handle}</p>
+                      </div>
+                    </div>
+                    <span className="rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1 text-xs font-semibold text-yellow-400">
+                      {item.badge}
+                    </span>
+                  </div>
+
+                  <p className="mb-4 text-sm leading-relaxed text-gray-300">
+                    {item.summary}
+                  </p>
+
+                  <ul className="mb-6 space-y-2 text-sm leading-relaxed text-gray-400">
+                    {item.bullets.map((bullet, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <span
+                          aria-hidden="true"
+                          className="mt-2 size-1.5 shrink-0 rounded-full bg-yellow-400"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-auto space-y-4">
+                    <div className="flex flex-wrap gap-2">
+                      {item.tech.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded bg-yellow-400/10 px-2.5 py-1 text-xs text-yellow-400"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+
+                    <div className="flex flex-wrap gap-3 pt-1">
+                      {item.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`inline-flex min-h-10 items-center gap-2 rounded border px-3.5 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-yellow-300 sm:text-sm ${
+                            link.isDemo
+                              ? "border-yellow-400 bg-yellow-400 text-black hover:bg-yellow-300"
+                              : "border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black"
+                          }`}
+                        >
+                          {link.isDemo ? <FaGlobe /> : <FaGithub />}
+                          <span>{link.label}</span>
+                          <FaExternalLinkAlt className="text-[11px]" />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </div>
+
         {/* CONTRIBUTION CARDS */}
+        <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-yellow-400">
+          Enterprise Open-Source Contributions
+        </p>
         <div className="grid gap-6 lg:grid-cols-3 lg:gap-8">
           {contributions.map((item, i) => (
             <SpotlightCard
