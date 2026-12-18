@@ -193,6 +193,27 @@ p {
   }
 }
 
+/* AI Gateway diagram: flowing center lane + light orbiting the gateway box */
+.gw-dash {
+  animation: gw-dash 1.2s linear infinite;
+}
+
+.gw-orbit {
+  animation: gw-orbit 4s linear infinite;
+}
+
+@keyframes gw-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes gw-orbit {
+  to {
+    stroke-dashoffset: -414;
+  }
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {

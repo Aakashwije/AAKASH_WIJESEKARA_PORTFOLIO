@@ -14,6 +14,7 @@ import {
   SectionHeading,
   SpotlightCard,
 } from "./MotionPrimitives";
+import GitGraph from "./GitGraph";
 
 const highlights = [
   {
@@ -226,6 +227,11 @@ function OpenSource() {
               </div>
             </SpotlightCard>
           ))}
+        </div>
+
+        {/* ANIMATED MERGE GRAPH */}
+        <div className="mb-10 lg:mb-12">
+          <GitGraph />
         </div>
 
         {/* MAINTAINED ORGANIZATIONS */}

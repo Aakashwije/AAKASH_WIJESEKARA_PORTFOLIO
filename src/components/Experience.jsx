@@ -6,6 +6,7 @@ import {
   FaMapMarkerAlt,
 } from "react-icons/fa";
 import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
+import GatewayFlow from "./GatewayFlow";
 
 const experiences = [
   {
@@ -153,6 +154,11 @@ function Experience() {
               </div>
             </SpotlightCard>
           ))}
+        </div>
+
+        {/* AI GATEWAY ROUTING VISUALIZATION */}
+        <div className="mt-8">
+          <GatewayFlow />
         </div>
       </div>
     </section>
