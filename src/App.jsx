@@ -19,11 +19,13 @@ import Testimonials from "./components/Testimonials.jsx";
 function App() {
   const [loading, setLoading] = useState(true);
 
-  // Hide the loader once the page has actually finished loading,
-  // with a small minimum so the intro animation is visible and a
-  // safety cap so we never hang if `load` never fires.
+  // Hide the loader once the page has finished loading AND the signature
+  // intro has played, with a safety cap so we never hang if `load` never fires.
   useEffect(() => {
-    const minDelay = 600;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const minDelay = prefersReducedMotion ? 700 : 3600;
     const start = Date.now();
 
     const finish = () => {
@@ -38,7 +40,7 @@ function App() {
       window.addEventListener("load", finish);
     }
 
-    const safety = setTimeout(() => setLoading(false), 4000);
+    const safety = setTimeout(() => setLoading(false), 6000);
 
     return () => {
       window.removeEventListener("load", finish);
@@ -53,7 +55,7 @@ function App() {
       <ScrollTop />
 
       <AnimatePresence>
-        {loading && <Loader />}
+        {loading && <Loader onSkip={() => setLoading(false)} />}
       </AnimatePresence>
 
       {!loading && (
