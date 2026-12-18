@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion as Motion } from "framer-motion";
-import { FaEye, FaFilePdf, FaGithub, FaTimes } from "react-icons/fa";
+import { FaEye, FaGithub, FaMicrophoneAlt, FaTimes } from "react-icons/fa";
 import { SectionHeading, SpotlightCard } from "./MotionPrimitives";
 import procurax from "../assets/procurax.png";
 import walletx from "../assets/walletx.png";
@@ -28,14 +28,14 @@ const projects = [
     },
   },
   {
-    title: "MD2PDF – Markdown to Typeset PDF Engine",
-    desc: "Converts Markdown into professionally typeset PDFs with full support for GitHub Flavored Markdown, Mermaid diagrams, KaTeX math, and syntax highlighting — rendered via headless Chromium with deterministic pagination.",
-    tech: ["TypeScript", "Headless Chromium", "Mermaid", "KaTeX", "PDF Engine"],
-    github: "https://github.com/Aakashwije/MD2PDF",
+    title: "VEGA – Voice-Enabled General Assistant (macOS)",
+    desc: "A local-first personal AI assistant for macOS featuring hybrid LLM routing — handling everyday tasks privately via Qwen on Ollama and escalating complex requests to Claude or OpenAI-compatible cloud models. Includes voice mode, a streaming React/TypeScript dashboard with tool-approval cards, live Mac stats, and SQLite long-term memory.",
+    tech: ["Swift", "Python", "TypeScript", "Ollama", "Hybrid LLM Routing", "SQLite", "Voice AI"],
+    github: "https://github.com/Aakashwije/VEGA",
     banner: {
-      label: "TYPESCRIPT · DOCUMENT ENGINE",
-      accent: "from-emerald-400/25 via-teal-500/15 to-[#1f2226]",
-      icon: <FaFilePdf className="text-4xl text-emerald-400" />,
+      label: "SWIFT · LOCAL-FIRST VOICE AI",
+      accent: "from-violet-500/25 via-indigo-500/15 to-[#1f2226]",
+      icon: <FaMicrophoneAlt className="text-4xl text-violet-400" />,
     },
   },
   {
